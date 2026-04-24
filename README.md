@@ -1,4 +1,4 @@
-# MERN To-Do List Application
+# Full Stack To-Do List Applications
 
 A full-stack task management application built with React (frontend) and Node.js + Express + MongoDB (backend). It supports creating, editing, and deleting tasks with real-time duplicate detection and inline editing.
 
