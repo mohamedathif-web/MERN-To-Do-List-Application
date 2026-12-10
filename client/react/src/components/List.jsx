@@ -7,7 +7,6 @@ import "./index.css";
 const List = () => {
     const [task, setTask] = useState([])
     const [name, setName] = useState("");
-    const [taskName, setTaskName] = useState([])
     const handleClick  = async () => {
       if(name === "" & name.trim() === "") return
       setName(name.trim())
