@@ -10,23 +10,23 @@ const TaskList = ({ task, setTask }) => {
         return item.id === id ? {...item, editedName:value} : item;
       });
       setTask(edit);
-      axios.put(`http://localhost:3000/task/${id}`, {editedName: value});
+      axios.put(`api/task/${id}`, {editedName: value});
   }
 
   const handleEdit = (id) => {
-     axios.put(`http://localhost:3000/update/${id}`).then((res) => setTask(res.data));
+     axios.put(`api/update/${id}`).then((res) => setTask(res.data));
   }
   
   const handleCancel = (id, taskName) => {
-    axios.put(`http://localhost:3000/cancel?id=${id}&taskName=${taskName}`).then((res) => setTask(res.data))
+    axios.put(`api/cancel?id=${id}&taskName=${taskName}`).then((res) => setTask(res.data))
   }
 
   const handleDelete = (id) => {
-    axios.delete(`http://localhost:3000/task/${id}`).then((res) => setTask(res.data));
+    axios.delete(`api/task/${id}`).then((res) => setTask(res.data));
   }
   
   const handleTick = async (id, editedName) => {
-    let latest = await axios.get("http://localhost:3000/task");
+    let latest = await axios.get("api/task");
     let latestTask = latest.data;
     let duplicates = latestTask.filter((item) => {
       return (editedName === item.taskName && item.id !== id);
@@ -38,7 +38,7 @@ const TaskList = ({ task, setTask }) => {
     if (!editedName.trim()) {
   return;
 }
-    await axios.put(`http://localhost:3000/edit?id=${id}&editedName=${editedName}`).then((res) => setTask(res.data))
+    await axios.put(`api/edit?id=${id}&editedName=${editedName}`).then((res) => setTask(res.data))
   }
 
   return (

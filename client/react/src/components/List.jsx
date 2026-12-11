@@ -10,7 +10,7 @@ const List = () => {
     const handleClick  = async () => {
       if(name === "" & name.trim() === "") return
       setName(name.trim())
-      let res = await axios.get("http://localhost:3000/task");
+      let res = await axios.get("api/task");
       let tasks = res.data;
       let duplicates = tasks.filter((item) => {
         return item.taskName === name;
@@ -21,12 +21,12 @@ const List = () => {
       }
       //  setTaskName([...taskName, name]); 
 
-        await axios.post("http://localhost:3000/task", {data: {name: name, id: Date.now()}}).then((res) => setTask(res.data)).catch((err) => console.log(err));
+        await axios.post("api/task", {data: {name: name, id: Date.now()}}).then((res) => setTask(res.data)).catch((err) => console.log(err));
         setName("");
     }
 
     useEffect(() => {
-      axios.get("http://localhost:3000/task").then((res) => setTask(res.data)).catch(e => console.log(e)) 
+      axios.get("api/task").then((res) => setTask(res.data)).catch(e => console.log(e)) 
     }, [])
 
   return (
