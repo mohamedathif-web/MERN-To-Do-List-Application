@@ -32,7 +32,7 @@ const List = () => {
   return (
     <>
       <input type="text" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" ? handleClick() : null} placeholder='Enter tasks...'/>
-      <button onClick={handleClick}>submit</button>
+      <button onClick={handleClick}>Submit</button>
       <TaskList task = {task} setTask = {setTask}/>
     </>
   )
