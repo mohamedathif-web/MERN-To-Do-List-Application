@@ -1,0 +1,4 @@
+services:
+  backend:
+    environment:
+      DB_URL: ${DB_URL:?DB_URL is required}
