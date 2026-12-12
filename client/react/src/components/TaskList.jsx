@@ -1,6 +1,5 @@
 import axios from "axios";
 import React from "react";
-import { useState } from "react";
 import "./index.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "/api";
@@ -47,12 +46,22 @@ const TaskList = ({ task, setTask }) => {
       .then((res) => setTask(res.data));
   };
 
+  if (task.length === 0) {
+    return (
+      <div className="empty-state">
+        <p className="empty-title">No tasks yet</p>
+        <p className="empty-text">Add your first task above to get started.</p>
+      </div>
+    );
+  }
+
   return (
-    <ul>
+    <ul className="task-list">
       {task.map((item) => {
         return item.isEditable ? (
-          <li key={item.id}>
+          <li key={item.id} className="task-item task-item-editing">
             <input
+              className="edit-input"
               type="text"
               placeholder="Edit task name"
               value={item.editedName}
@@ -60,19 +69,43 @@ const TaskList = ({ task, setTask }) => {
               onKeyDown={(e) =>
                 e.key === "Enter" ? handleTick(item.id, item.editedName) : null
               }
+              autoFocus
             />
-            <button onClick={() => handleTick(item.id, item.editedName)}>
-              tick
-            </button>
-            <button onClick={() => handleCancel(item.id, item.taskName)}>
-              cancel
-            </button>
+            <div className="task-actions">
+              <button
+                className="btn btn-save"
+                onClick={() => handleTick(item.id, item.editedName)}
+                title="Save"
+              >
+                Save
+              </button>
+              <button
+                className="btn btn-ghost"
+                onClick={() => handleCancel(item.id, item.taskName)}
+                title="Cancel"
+              >
+                Cancel
+              </button>
+            </div>
           </li>
         ) : (
-          <li key={item.id}>
-            {item.taskName}
-            <button onClick={() => handleEdit(item.id)}>edit</button>
-            <button onClick={() => handleDelete(item.id)}>delete</button>
+          <li key={item.id} className="task-item">
+            <span className="task-bullet" aria-hidden="true" />
+            <span className="task-name">{item.taskName}</span>
+            <div className="task-actions">
+              <button
+                className="btn btn-edit"
+                onClick={() => handleEdit(item.id)}
+              >
+                Edit
+              </button>
+              <button
+                className="btn btn-delete"
+                onClick={() => handleDelete(item.id)}
+              >
+                Delete
+              </button>
+            </div>
           </li>
         );
       })}
