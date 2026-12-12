@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -51,11 +52,43 @@ pipeline {
                 bat 'docker compose -p mern-to-do-list-application ps'
             }
         }
+
+        stage('Deploy Backend to Render') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'render-backend-hook',
+                        variable: 'RENDER_BACKEND_HOOK'
+                    )
+                ]) {
+                    bat '''
+                        @echo off
+                        curl.exe --fail --silent --show-error --output NUL -X POST "%RENDER_BACKEND_HOOK%"
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy Frontend to Render') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'render-frontend-hook',
+                        variable: 'RENDER_FRONTEND_HOOK'
+                    )
+                ]) {
+                    bat '''
+                        @echo off
+                        curl.exe --fail --silent --show-error --output NUL -X POST "%RENDER_FRONTEND_HOOK%"
+                    '''
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'Deployment completed successfully!'
+            echo 'Local deployment completed and Render deployments triggered successfully!'
         }
 
         failure {
